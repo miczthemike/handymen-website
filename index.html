@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 <svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
@@ -143,9 +143,7 @@
       <ul class="checks">
         <li><b>Go online when you want.</b> Flip the switch and nearby customers can find you.</li>
         <li><b>Flat 5% fee.</b> Taken from your points only when a job is completed. No monthly fee.</li>
-        <li><b>₱100 starter points.</b> Enough to cover the fee on your first ₱2,000 of jobs.</li>
-        <li><b>Protected trips.</b> If a customer cancels after you've set out, you get ₱150 for your travel.</li>
-      </ul>
+        <li><b>₱100 starter points.</b> Enough to cover the fee on your first ₱2,000 of jobs.</li>      </ul>
     </div>
   </div>
 </section>
@@ -172,66 +170,32 @@
 <section class="earn" id="earn">
   <div class="section-head">
     <p class="eyebrow">03 — For handymen</p>
-    <h2 class="big">Do the math.<br><em>We only take 5%.</em></h2>
-    <p class="sub">Move the sliders. The receipt prints what you'd keep after the HandyMen fee.</p>
-  </div>
-
-  <div class="calc">
-    <div class="calc-controls">
-      <label class="slider">
-        <span>Average price per job <output id="o-price">₱850</output></span>
-        <input type="range" id="price" min="300" max="5000" step="50" value="850">
-      </label>
-      <label class="slider">
-        <span>Jobs per day <output id="o-jobs">3</output></span>
-        <input type="range" id="jobs" min="1" max="8" step="1" value="3">
-      </label>
-      <label class="slider">
-        <span>Working days per month <output id="o-days">22</output></span>
-        <input type="range" id="days" min="4" max="30" step="1" value="22">
-      </label>
-      <p class="fine">This is an example, not a promise of income. It doesn't count materials, fuel or fare. Prices are set per job between you and the customer.</p>
-    </div>
-
-    <div class="receipt-wrap">
-      <div class="receipt" id="receipt">
-        <div class="r-head"><img src="assets/logo.png" alt="" width="40" height="40"><div><b>HANDYMEN</b><span class="mono">MONTHLY ESTIMATE</span></div></div>
-        <div class="r-rule"></div>
-        <div class="r-row"><span>Jobs this month</span><span class="mono" id="r-count">66</span></div>
-        <div class="r-row"><span>Gross earnings</span><span class="mono" id="r-gross">₱56,100.00</span></div>
-        <div class="r-row minus"><span>HandyMen fee (5%)</span><span class="mono" id="r-fee">−₱2,805.00</span></div>
-        <div class="r-rule dashed"></div>
-        <div class="r-row total"><span>You keep</span><span class="mono" id="r-net">₱53,295.00</span></div>
-        <div class="r-row small"><span>Per working day</span><span class="mono" id="r-daily">₱2,422.50</span></div>
-        <div class="r-barcode" aria-hidden="true"></div>
-        <p class="r-foot mono">THANK YOU · KEEP UP THE GOOD WORK*</p>
-      </div>
-    </div>
+    <h2 class="big">Your skills.<br><em>Real earnings.</em></h2>
+    <p class="sub">Set your own hours and agree on your own price for every job. Here's what you can earn with HandyMen.</p>
   </div>
 
   <div class="scenarios">
     <article class="scn">
-      <p class="mono tag">Sample A · Part-time</p>
-      <h3>Weekends &amp; evenings</h3>
-      <p class="formula mono">2 jobs × ₱600 × 12 days</p>
-      <dl><dt>Gross</dt><dd>₱14,400</dd><dt>Fee 5%</dt><dd>−₱720</dd><dt>Keep</dt><dd class="k">₱13,680</dd></dl>
+      <p class="mono tag">Every working day</p>
+      <p class="amt">₱1,000+</p>
+      <p class="mono unit">a day</p>
+      <p class="desc">A few jobs a day add up fast. Take as many as you like, on the days you choose.</p>
     </article>
     <article class="scn featured">
-      <p class="mono tag">Sample B · Full-time</p>
-      <h3>Steady weekdays</h3>
-      <p class="formula mono">3 jobs × ₱850 × 22 days</p>
-      <dl><dt>Gross</dt><dd>₱56,100</dd><dt>Fee 5%</dt><dd>−₱2,805</dd><dt>Keep</dt><dd class="k">₱53,295</dd></dl>
+      <p class="mono tag">Full-time</p>
+      <p class="amt">₱20k–30k</p>
+      <p class="mono unit">a month</p>
+      <p class="desc">Earn as much as ₱20,000 to ₱30,000 a month working steady weekdays.</p>
     </article>
     <article class="scn">
-      <p class="mono tag">Sample C · Specialist</p>
-      <h3>Aircon, solar, electrical</h3>
-      <p class="formula mono">2 jobs × ₱2,500 × 24 days</p>
-      <dl><dt>Gross</dt><dd>₱120,000</dd><dt>Fee 5%</dt><dd>−₱6,000</dd><dt>Keep</dt><dd class="k">₱114,000</dd></dl>
+      <p class="mono tag">Specialists</p>
+      <p class="amt">Even more</p>
+      <p class="mono unit">aircon, solar, electrical</p>
+      <p class="desc">Skilled jobs pay more per visit, so specialists can earn even more.</p>
     </article>
   </div>
-  <p class="fine center">*Sample figures only. Actual prices depend on the job, your area and what you agree with the customer.</p>
+  <p class="fine center">Examples of possible earnings, not a guarantee. What you earn depends on the job, your area and the price you agree with each customer.</p>
 </section>
-
 <!-- SCREENS -->
 <section class="screens" id="screens">
   <div class="section-head light">
@@ -246,7 +210,7 @@
       <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/jobs.webp" alt="Job offers list" loading="lazy" width="540" height="1144"><figcaption>Nearby job offers</figcaption></figure>
       <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/chat-light.webp" alt="Job chat with status tracker" loading="lazy" width="540" height="1144"><figcaption>Chat and track progress</figcaption></figure>
       <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/chat-dark.webp" alt="Chat in dark mode" loading="lazy" width="540" height="1144"><figcaption>Dark mode included</figcaption></figure>
-      <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/wallet.webp" alt="Wallet with fees and compensation" loading="lazy" width="540" height="1144"><figcaption>Every peso, line by line</figcaption></figure>
+      <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/wallet.webp" alt="Points wallet" loading="lazy" width="540" height="1144"><figcaption>Every peso, line by line</figcaption></figure>
       <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/history-customer.webp" alt="Customer job history" loading="lazy" width="540" height="1144"><figcaption>Job history</figcaption></figure>
       <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/history-handyman.webp" alt="Handyman earnings history" loading="lazy" width="540" height="1144"><figcaption>Earnings history</figcaption></figure>
       <figure class="phone sm"><div class="phone-notch"></div><img src="assets/shots/earnings.webp" alt="Live job monitor and take-home earnings" loading="lazy" width="540" height="1144"><figcaption>Jobs and earnings at a glance</figcaption></figure>
@@ -278,10 +242,8 @@
   </div>
   <div class="faq-list">
     <details><summary>How much does HandyMen cost for customers?</summary><p>Posting a job is free. You pay the price you agreed for the job directly to your handyman.</p></details>
-    <details><summary>What does HandyMen charge handymen?</summary><p>A flat 5% service fee per completed job, taken from your points wallet. For an ₱850 job that is ₱42.50, so you keep ₱807.50. There's no monthly fee and nothing is charged for cancelled jobs.</p></details>
-    <details><summary>What are points?</summary><p>Points pay the 5% fee. 1 point = ₱1. New handymen start with 100 points, enough for the fee on ₱2,000 of jobs. You can top up in the app.</p></details>
-    <details><summary>What if the customer cancels after I set out?</summary><p>If a customer cancels after you've started heading to the job, you get ₱150 travel compensation in your wallet.</p></details>
-    <details><summary>How are handymen verified?</summary><p>Handymen upload a valid ID when they register. Their account stays locked until our team reviews and approves it. If the photo isn't clear, they're asked to upload a new one.</p></details>
+    <details><summary>What does HandyMen charge handymen?</summary><p>A flat 5% service fee per completed job, taken from your points wallet. There's no monthly fee and nothing is charged for cancelled jobs.</p></details>
+    <details><summary>What are points?</summary><p>Points pay the 5% fee. 1 point = ₱1. New handymen start with 100 points, enough for the fee on ₱2,000 of jobs. You can top up in the app.</p></details>    <details><summary>How are handymen verified?</summary><p>Handymen upload a valid ID when they register. Their account stays locked until our team reviews and approves it. If the photo isn't clear, they're asked to upload a new one.</p></details>
     <details><summary>Which areas do you cover?</summary><p>Anywhere in the Philippines with handymen online. Jobs go to pros within 10 km of the job location.</p></details>
   </div>
 </section>
@@ -310,6 +272,6 @@
 
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

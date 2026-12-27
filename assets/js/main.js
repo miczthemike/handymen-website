@@ -126,40 +126,6 @@
     else cnt.textContent = to;
   }), { threshold: .6 }).observe(cnt);
 
-  /* Earnings calculator */
-  const FEE = 0.05; // HandyMen service fee per completed job
-  const price = $('#price'), jobs = $('#jobs'), days = $('#days');
-  const out = { price: $('#o-price'), jobs: $('#o-jobs'), days: $('#o-days') };
-  const r = { count: $('#r-count'), gross: $('#r-gross'), fee: $('#r-fee'), net: $('#r-net'), daily: $('#r-daily') };
-  const shown = { count: 0, gross: 0, fee: 0, net: 0, daily: 0 };
-  const receipt = $('#receipt');
-  const paint = () => {
-    r.count.textContent = Math.round(shown.count);
-    r.gross.textContent = peso(shown.gross);
-    r.fee.textContent = '−' + peso(shown.fee);
-    r.net.textContent = peso(shown.net);
-    r.daily.textContent = peso(shown.daily);
-  };
-  const setFill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
-  const calc = (animate = true) => {
-    const p = +price.value, j = +jobs.value, d = +days.value;
-    out.price.textContent = peso(p, 0); out.jobs.textContent = j; out.days.textContent = d;
-    [price, jobs, days].forEach(setFill);
-    const count = j * d, gross = p * count, fee = Math.round(gross * FEE * 100) / 100, net = gross - fee;
-    const target = { count, gross, fee, net, daily: net / d };
-    if (hasGsap && animate && !reduce) {
-      gsap.to(shown, { ...target, duration: .6, ease: 'power2.out', onUpdate: paint, overwrite: true });
-      receipt.classList.remove('bump'); void receipt.offsetWidth; receipt.classList.add('bump');
-    } else { Object.assign(shown, target); paint(); }
-  };
-  [price, jobs, days].forEach(el => el.addEventListener('input', () => calc()));
-  calc(false);
-
-  /* Receipt prints in when it scrolls into view */
-  if (hasGsap && !reduce) {
-    gsap.from(receipt, { clipPath: 'inset(0 0 100% 0)', y: -40, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: receipt, start: 'top 80%' } });
-  }
-
   /* Screens reel: drag with inertia + slow auto drift */
   const reel = $('#reel'), rt = $('.reel-track');
   let rx = 0, vx = 0, dragging = false, sx = 0, lastX = 0, auto = !reduce;
@@ -190,7 +156,7 @@
   if (hasGsap && !reduce) {
     $$('.section-head').forEach(h => gsap.from(h.children, { y: 60, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 82%' } }));
     gsap.from('.tool', { y: 80, opacity: 0, rotate: 2, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: '.toolbox', start: 'top 80%' } });
-    gsap.from('.scn', { y: 80, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.scenarios', start: 'top 85%' } });
+    gsap.from('.scn', { y: 80, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', clearProps: 'transform,translate,rotate', onComplete: () => $$('.scn').forEach(s => s.classList.add('done')), scrollTrigger: { trigger: '.scenarios', start: 'top 85%' } });
     gsap.from('.rules li', { x: 60, opacity: 0, duration: .9, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.rules', start: 'top 80%' } });
     gsap.from('.faq details', { y: 30, opacity: 0, duration: .7, stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: '.faq-list', start: 'top 85%' } });
     gsap.from('.giant span', { yPercent: 60, opacity: 0, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.cta', start: 'top 70%' } });
